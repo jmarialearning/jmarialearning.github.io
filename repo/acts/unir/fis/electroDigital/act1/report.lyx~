@@ -170,8 +170,8 @@ La tabla de verdad que tenemos es:
 
 \begin_layout Standard
 \begin_inset Float figure
-placement document
-alignment document
+placement H
+alignment center
 wide false
 sideways false
 status open
@@ -419,6 +419,85 @@ Tinkercad
 \end_inset
 
 .
+ Para realizar el circuito se han usado integrados comerciales,
+ como el 74HC02 y el 74HC08.
+ El primero se compone de 4 puertas AND y el segundo sirve para negar,
+ puenteando las dos entradas a la salida de 
+\begin_inset Formula $b$
+\end_inset
+
+.
+ Podría haberse realizado también el circuito con un solo 74HC00,
+ compuesto de 4 NAND,
+ aunque el diseño en 
+\emph on
+Tinkercad
+\emph default
+ es más farragoso.
+ Aprovechando las 4 puertas,
+ realizamos negamos 
+\begin_inset Formula $b$
+\end_inset
+
+ igual que se ha expuesto.
+ Por otro lado,
+ otra puerta hace el NAND de las dos entradas (
+\begin_inset Formula $a$
+\end_inset
+
+ y 
+\begin_inset Formula $\overline{b}$
+\end_inset
+
+).
+ Una tercera puerta,
+ por último,
+ niega la salida del NAND,
+ obteniendo 
+\begin_inset Formula $f$
+\end_inset
+
+.
+ Se ha escogido el otro diseño por mejor gestión del cableado,
+ evitando pasar cables de una orilla a otra de la 
+\emph on
+breadboard
+\emph default
+.
+\end_layout
+
+\begin_layout Section
+Segundo ejercicio
+\end_layout
+
+\begin_layout Standard
+En este ejercicio se debe encender la música al abrir la puerta si es de día y no hay nadie al lado.
+ Así,
+ tenemos que:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $a$
+\end_inset
+
+ corresponde al estado de la puerta,
+ con el valor de 1 si está abierta.
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $b$
+\end_inset
+
+ corresponde al día o la noche,
+ siendo 1 si es de día.
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $c$
+\end_inset
+
+ corresponde a la presencia,
+ siendo 1 si hay alguien en la habitación contigua.
 \end_layout
 
 \end_body
