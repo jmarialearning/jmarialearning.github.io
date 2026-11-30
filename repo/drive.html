@@ -1,19 +1,19 @@
-<html>
+<html lang="es">
 <head>
     <title>Jmarialearning - Enlaces directos a DRIVE</title>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="/main.css">
 </head>
-<h1 span style="font-family: Helvetica, Arial">
-Jmarialearning - Acceso a los enlaces de DRIVE</a>.
-</h1>
 <body>
-<form>
-    <p><label span style="font-family: Helvetica, Arial" for="url">URL pública de Drive: </label>
-    <input type="text" id="url" size="50"></p>
+    <h1 class="centrado">Acceso a los enlaces de DRIVE</h1>
+
+<form class="centrado">
+    <p><label for="url">URL pública de Drive: </label>
+    <input type="text" id="url" size="100%"></p>
     <input type="button" value="Generar link" onclick="GenerarLink()"/>
-    <p><a href="#" id="linkgen" style="font-family: Arial, Helvetica, sans-serif;"></a></p>
+    <p><a href="#" id="linkgen"></a></p>
 </form>
 <script type="text/javascript">
     function GenerarLink() {
@@ -25,6 +25,6 @@ Jmarialearning - Acceso a los enlaces de DRIVE</a>.
         document.getElementById("linkgen").innerHTML = result
     }
 </script>
-    <a span style="font-family: Helvetica, Arial" href="/..">Volver...</a>
+    <p class="centrado"><a href="/..">Volver...</a></p>
 </body>
 </html>

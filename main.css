@@ -1,0 +1,19 @@
+html{font-family: sans-serif;}
+.centrado{text-align: center;}
+.principal{font-size: larger;}
+.listaLarga{
+    columns: 2;
+    column-gap: 2rem;
+}
+#botonMasUnir{display: none;}
+@media (max-width: 600px){
+    .listaLarga{
+        columns: 1;
+    }
+}
+.pocaPrioridad{font-size: smaller;}
+#pasado:target{
+        display: block;
+    }
+.pocaPrioridad{display: none;}
+    #botonMasUnir{display: block;}
