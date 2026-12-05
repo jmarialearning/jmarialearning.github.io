@@ -6,11 +6,12 @@
 )
 #set page(
   paper: "a4",
-  margin: 2cm,
+  margin: 3cm,
 )
 #set par(justify: true)
 #set list(indent: 1.5em)
 #set heading(numbering: "1.")
+
 #set text(
     font: "Liberation Serif",
     size: 12pt,
@@ -33,3 +34,9 @@
 #set par(leading: 1em)
 #counter(page).update(1)
 #set par(leading: 1.5em)
+#align(top+center,text(19pt, hyphenate: false)[*Boletín de Coyuntura económica. España 3T 2026.*])
+= Resumen ejecutivo
+
+= Análisis de las magnitudes macroeconómicas.
+== Producto Interior Bruto (PIB).
+El Producto Interior Bruto de España para este tercer trimestre subirá un $0.6347 %$.

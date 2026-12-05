@@ -17,3 +17,7 @@ html{font-family: sans-serif;}
     }
 .pocaPrioridad{display: none;}
     #botonMasUnir{display: block;}
+.bloqueAsignatura {
+  break-inside: avoid;
+  page-break-inside: avoid; /* compatibilidad */
+}
