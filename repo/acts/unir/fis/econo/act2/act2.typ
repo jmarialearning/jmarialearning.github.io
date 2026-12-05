@@ -39,4 +39,9 @@
 
 = Análisis de las magnitudes macroeconómicas.
 == Producto Interior Bruto (PIB).
-El Producto Interior Bruto de España para este tercer trimestre subirá un $0.6347 %$.
+Para analizar el Producto Interior Bruto de España se va a utilizar la serie 67821 que publica el INE. En concreto, trabajaremos con los datos no ajustados del PIB de oferta a precios de mercado, en su dato base de precios corrientes. Se realiza asi, por considerar el dato acumulado general y se utiliza sin los efectos de inflación, pues supondrá este otro análisis.\
+Vemos que en el último trimestre completo pasado del año 2026 el indicador mencionado arroja un valor en millones de euros de $441029$. La tendencia que se observa es la siguiente, de acuerdo con la gráfica que vemos a continuación:
+#figure(
+    image("apiData/out/datosPib.png"),
+    caption:[Serie del PIB de precio de mercado de oferta base sin estacionalizar ni deflactar.]
+)

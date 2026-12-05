@@ -7,7 +7,7 @@ import pandas as pd
 import readchar
 import requests
 
-URL = "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67198"
+URL = "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67821"
 DIRECTORIO_OUT = Path(__file__).resolve().parent / "out"
 SERIES_POR_PAGINA = 10
 
@@ -101,9 +101,7 @@ def separar_consulta(consulta):
 
 
 def nombre_indica_no_ajustado(nombre):
-    """
-    Detecta nombres como "datos no ajustados" o "serie no ajustada".
-    """
+    """Detecta nombres como «datos no ajustados» o «serie no ajustada»."""
     nombre_normalizado = normalizar(nombre)
 
     return bool(
@@ -117,7 +115,7 @@ def nombre_indica_no_ajustado(nombre):
 def filtrar_series(series, consulta):
     grupos = separar_consulta(consulta)
 
-    # Si no escribes palabras, muestra todas salvo posibles desgloses sectoriales.
+    # Si no se escriben palabras, muestra todas salvo posibles desgloses sectoriales.
     if not grupos:
         return [
             (serie, 0)
@@ -151,7 +149,7 @@ def filtrar_series(series, consulta):
 
         nombre_normalizado = normalizar(nombre)
 
-        # Si se buscan datos ajustados, no incluir los que dicen "no ajustados".
+        # Si se buscan datos ajustados, excluye los que dicen «no ajustados».
         if (
             busca_ajustados
             and not busca_expresamente_no_ajustados
@@ -159,8 +157,7 @@ def filtrar_series(series, consulta):
         ):
             continue
 
-        # Cada grupo usa AND: todos sus términos deben aparecer.
-        # Los distintos grupos se combinan con OR.
+        # Cada grupo usa AND; los distintos grupos se combinan con OR.
         coincidencias_por_grupo = []
 
         for grupo in grupos:
@@ -252,10 +249,7 @@ def seleccionar_serie_paginada(resultados):
                     inicio = fin
                     break
 
-                print(
-                    "\nYa se han mostrado todas las series.",
-                    flush=True
-                )
+                print("\nYa se han mostrado todas las series.", flush=True)
                 continue
 
             if tecla == readchar.key.F4:
@@ -263,10 +257,7 @@ def seleccionar_serie_paginada(resultados):
                     inicio = max(0, inicio - SERIES_POR_PAGINA)
                     break
 
-                print(
-                    "\nYa estás en la primera página.",
-                    flush=True
-                )
+                print("\nYa estás en la primera página.", flush=True)
                 continue
 
             if tecla in (readchar.key.ENTER, "\r", "\n"):
@@ -329,6 +320,46 @@ def pedir_numero_anios():
         print("Introduce un número entero mayor que cero.", flush=True)
 
 
+def convertir_trimestre(valor):
+    """
+    Convierte valores trimestrales comunes a un número entre 1 y 4.
+
+    Reconoce, por ejemplo: 1, '1', '1T', 'T1', '1º trimestre',
+    'primer trimestre' y 'Q1'.
+    """
+    texto = normalizar(valor).strip()
+
+    if texto.isdigit():
+        numero = int(texto)
+        if 1 <= numero <= 4:
+            return numero
+
+    coincidencia = re.search(r"\b([1-4])\s*(?:t|trimestre|trim)\b", texto)
+    if coincidencia:
+        return int(coincidencia.group(1))
+
+    coincidencia = re.search(r"\b(?:t|q)\s*([1-4])\b", texto)
+    if coincidencia:
+        return int(coincidencia.group(1))
+
+    nombres = {
+        "primer trimestre": 1,
+        "primero": 1,
+        "segundo trimestre": 2,
+        "segundo": 2,
+        "tercer trimestre": 3,
+        "tercero": 3,
+        "cuarto trimestre": 4,
+        "cuarto": 4,
+    }
+
+    for nombre, numero in nombres.items():
+        if nombre in texto:
+            return numero
+
+    return None
+
+
 def preparar_serie(serie, anios):
     df = pd.DataFrame(serie["Data"])
 
@@ -344,21 +375,44 @@ def preparar_serie(serie, anios):
     df["Valor"] = pd.to_numeric(df["Valor"], errors="coerce")
     df = df.dropna(subset=["Valor"]).copy()
 
-    if "Fecha" in df.columns:
-        df["Fecha"] = pd.to_datetime(df["Fecha"], unit="ms", utc=True)
+    # Prioriza los campos explícitos de año y trimestre si existen.
+    # Esto evita inferir el trimestre a partir de una fecha que pudiera
+    # representar el cierre del período o tener otra convención.
+    if "Anyo" in df.columns and "T3_Periodo" in df.columns:
+        df["Anyo"] = pd.to_numeric(df["Anyo"], errors="coerce")
+        df["Trimestre"] = df["T3_Periodo"].apply(convertir_trimestre)
+        df = df.dropna(subset=["Anyo", "Trimestre"]).copy()
+
+        df["Anyo"] = df["Anyo"].astype(int)
+        df["Trimestre"] = df["Trimestre"].astype(int)
+        df["Periodo_orden"] = (
+            df["Anyo"] * 4 + df["Trimestre"]
+        )
+        df["Periodo"] = (
+            df["Anyo"].astype(str)
+            + "Q"
+            + df["Trimestre"].astype(str)
+        )
+        df = df.sort_values("Periodo_orden")
+
+    elif "Fecha" in df.columns:
+        df["Fecha"] = pd.to_datetime(
+            df["Fecha"],
+            unit="ms",
+            utc=True,
+            errors="coerce"
+        )
+        df = df.dropna(subset=["Fecha"]).copy()
 
         # Quita UTC antes de convertir a trimestre.
         df["Fecha"] = df["Fecha"].dt.tz_localize(None)
         df = df.sort_values("Fecha")
         df["Periodo"] = df["Fecha"].dt.to_period("Q").astype(str)
 
-    elif "Anyo" in df.columns and "T3_Periodo" in df.columns:
-        df["Anyo"] = pd.to_numeric(df["Anyo"], errors="coerce")
-        df = df.dropna(subset=["Anyo"]).sort_values("Anyo")
-        df["Periodo"] = (
-            df["Anyo"].astype(int).astype(str)
-            + " "
-            + df["T3_Periodo"].astype(str)
+        # pandas representa el trimestre como 2026Q3; se conserva ese formato.
+        df["Periodo_orden"] = (
+            df["Fecha"].dt.year * 4
+            + df["Fecha"].dt.quarter
         )
 
     else:
@@ -373,11 +427,18 @@ def preparar_serie(serie, anios):
 
         if columna_periodo:
             df["Periodo"] = df[columna_periodo].astype(str)
+            df = df.sort_values(columna_periodo)
         else:
             raise ValueError(
-                "No se encontró un campo de fecha o periodo. "
+                "No se encontró un campo de fecha o período. "
                 f"Columnas recibidas: {df.columns.tolist()}"
             )
+
+    if df.empty:
+        raise ValueError(
+            "No se pudieron obtener observaciones con período válido. "
+            f"Columnas recibidas: {df.columns.tolist()}"
+        )
 
     return (
         df.tail(anios * 4)[["Periodo", "Valor"]]
@@ -391,12 +452,14 @@ def mostrar_datos(df, nombre):
 
 
 def exportar_csv(df, nombre_archivo):
+    DIRECTORIO_OUT.mkdir(parents=True, exist_ok=True)
     ruta = DIRECTORIO_OUT / f"{nombre_archivo}.csv"
     df.to_csv(ruta, index=False, encoding="utf-8-sig")
     print(f"CSV guardado en: {ruta}", flush=True)
 
 
 def generar_grafico(df, nombre, nombre_archivo):
+    DIRECTORIO_OUT.mkdir(parents=True, exist_ok=True)
     ruta = DIRECTORIO_OUT / f"{nombre_archivo}.png"
 
     plt.figure(figsize=(12, 6))
