@@ -54,3 +54,25 @@ $ v = frac(Z alpha c, n) $
 siendo $n$ el número cuántico principal, en este caso $1$.\
 Los efectos relativistas pueden desestimarse cuando $v<<c_0$. Para ello $Z$ debe ser pequeño. Si $Z$ está en los primeros estados (como el fundamental), podemos desestimar los efectos relativistas.
 = Ejercicio 3
+Calculamos en primer lugar la _masa reducida_ del sistema ligado:
+$ mu_e = frac(m_e dot m_p, m_e + m_p) = frac(m_e,2) $
+Calculamos los radios permitidos:
+$ r_n = frac(n^2 #reduced-planck-constant.symbol^2,mu k e^2) $
+El radio en estado fundamental será:
+$ r_1 = 2 dot a_0 approx qty(1.06e-10, "meter") $
+Sabemos también que la energía se calcula como:
+$ E_n = -frac(mu k^2 e^4, 2 #reduced-planck-constant.symbol^2 n^2) $
+Así, viendo que $mu = frac(m_e ,2 ,style: "horizontal")$, es obvio que la energía será siempre el doble para los mismos estados de excitación.
+= Ejercicio 4
+Sabemos que el momento se calcula como:
+$ p = frac(h,lambda) = frac(qty(6.626e-34, "J s"), qty(2e-10, "meter")) = qty(3.31e-24, "kg m /s") $
+Es igual para las dos partículas. Sin embargo, en términos energéticos, el fotón es relativista:
+$ E_gamma = p c approx qty(9.93e-16, "Joule") approx qty(620, "electronvolt") $
+El electrón viaja a una velocidad reducida:
+$ v_e = frac(p,m) approx 0.012 dot c_0 $
+Por ello, se utiliza la aproximación clásica de la energía cinética:
+$ K_e = frac(p^2, 2m_e) approx qty(6.02e-18, "Joule") approx qty(37.6, "electronvolt") $
+Como vemos el fotón tiene unas $16.5$ veces más energía que el electrón.
+= Ejercicio 9
+Sabemos que:
+$ Delta x dot Delta p >= frac(#reduced-planck-constant.symbol,2) $
