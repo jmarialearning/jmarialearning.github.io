@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es-ES">
+<head>
+<meta name="generator" content="LyX 2.5.3" />
+<title>Actividad 2 Electrónica Digital</title>
+<style>
+/* Layout-provided Styles */
+h1.title {
+font-size: x-large;
+margin-bottom: 1ex;
+text-align: center;
+
+}
+div.author {
+font-size: large;
+margin-top: 1.3ex;
+margin-bottom: 0.7ex;
+text-align: center;
+
+}
+div.date {
+font-size: large;
+margin-top: 0.9ex;
+margin-bottom: 0.5ex;
+text-align: center;
+
+}
+div.standard {
+	margin-bottom: 2ex;
+}
+h2.section {
+font-weight: bold;
+font-size: x-large;
+margin-top: 1.3ex;
+margin-bottom: 0.7ex;
+text-align: left;
+
+}
+h3.subsection {
+font-weight: bold;
+font-size: large;
+margin-top: 0.9ex;
+margin-bottom: 0.5ex;
+text-align: left;
+
+}
+div.plain_layout {
+text-align: left;
+
+}
+ol.enumi   { list-style-type: decimal; }
+ol.enumii  { list-style-type: lower-latin; }
+ol.enumiii { list-style-type: lower-roman; }
+ol.enumiv  { list-style-type: upper-latin; }
+div.toc {
+  margin: 2em 0em;
+  border-style: solid;
+  border-width: 2px 0px;
+  padding: 1em 0em;
+}
+h2.tochead { font-size: x-large; font-weight: bold; }
+div.lyxtoc-0 {
+  margin: 2em 0em 0em 0em;
+  font-size: xx-large;
+  font-weight: bold;
+}
+div.lyxtoc-1 {
+  margin: 1em 0em 0em 0em;
+  font-size: x-large;
+  font-weight: bold;
+}
+div.lyxtoc-2 {
+  margin: 0.5em 0.1em 0em 1em;
+  font-size: large;
+  font-weight: normal;
+}
+div.lyxtoc-3 { margin: 0.2em 0.1em 0em 0.5em; font-size: medium; }
+div.lyxtoc-4 { margin: 0em 0.1em 0em 0.5em; }
+div.lyxtoc-5 { margin: 0em 0.1em 0em 0.5em; }
+div.lyxtoc-6 { margin: 0em 0.1em 0em 0.5em; }
+a.tocentry {
+  text-decoration: none;
+  color: black;
+}
+a.tocentry:visited { color: black; }
+div.float {
+  border: 2px solid black;
+  text-align: center;
+}
+table {
+  border-collapse: collapse;
+  display: inline-block;
+}
+td {
+  padding: 0.5ex;
+}
+div.float-caption {
+  text-align: center;
+  border: 2px solid black;
+  padding: 1ex;
+  margin: 1ex;
+}
+
+
+</style>
+</head>
+<body dir="auto">
+<h1 class='title' id='magicparlabel-2'>Actividad 2 Electrónica Digital</h1>
+<div class='author' id='magicparlabel-3'>Jesús María Mora Mur</div>
+
+<div class='standard' id='magicparlabel-9'><br /></div>
+
+<div class='standard' id='magicparlabel-10'><br /></div>
+<div class='toc'><h2 class='tochead section'>Índice general</h2>
+<div class='lyxtoc-1'>
+<div class='lyxtoc-2'>
+<a href='#magicparlabel-11' class='tocentry'>1 <span style='font-family:serif;'>Ejercicio 1</span></a>
+
+<div class='lyxtoc-3'>
+<a href='#magicparlabel-13' class='tocentry'>1.1 <span style='font-family:serif;'>Puerta NOT</span></a>
+</div>
+<div class='lyxtoc-3'>
+<a href='#magicparlabel-62' class='tocentry'>1.2 <span style='font-family:serif;'>Puerta OR</span></a>
+</div>
+<div class='lyxtoc-3'>
+<a href='#magicparlabel-186' class='tocentry'>1.3 <span style='font-family:serif;'>Puerta AND</span></a>
+</div>
+</div>
+<div class='lyxtoc-2'>
+<a href='#magicparlabel-337' class='tocentry'>2 <span style='font-family:serif;'>Ejercicio 2</span></a>
+
+<div class='lyxtoc-3'>
+<a href='#magicparlabel-350' class='tocentry'>2.1 <span style='font-family:serif;'>Primer circuito</span></a>
+</div>
+<div class='lyxtoc-3'>
+<a href='#magicparlabel-455' class='tocentry'>2.2 <span style='font-family:serif;'>Segundo circuito</span></a>
+</div>
+</div>
+<div class='lyxtoc-2'>
+<a href='#magicparlabel-582' class='tocentry'>3 <span style='font-family:serif;'>Tercer ejercicio</span></a>
+</div>
+<div class='lyxtoc-2'>
+<a href='#magicparlabel-584' class='tocentry'>4 <span style='font-family:serif;'>Cuarto ejercicio</span></a>
+</div>
+<div class='lyxtoc-2'>
+<a href='#magicparlabel-763' class='tocentry'>5 <span style='font-family:serif;'>Quinto ejercicio</span></a>
+</div>
+</div>
+</div>
+
+<section>
+<h2 class='section' id='magicparlabel-11'><span class="section_label">1</span> Ejercicio 1</h2>
+<div class='standard' id='magicparlabel-12'>La puerta NOR es universal, esto es, sirve para generar todas las puertas lógicas mediante combinación. Para generar las puertas siguientes, deebemos hacer:</div>
+<section>
+<h3 class='subsection' id='magicparlabel-13'><span class="subsection_label">1.1</span> Puerta NOT</h3>
+<div class='standard' id='magicparlabel-14'>Para generar la puerta NOT tenemos que puentear las entradas de la puerta para que las dos entradas sean la misma. Así, si la entrada <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>a</mi>
+ <mo stretchy='false'>=</mo>
+ <mn>0</mn>
+</mrow>
+</math>
+:</div>
+
+<div class='standard' id='magicparlabel-15'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mover>
+  <mrow>
+   <mn>0</mn>
+   <mo stretchy='false'>+</mo>
+   <mn>0</mn>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mn>0</mn>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>=</mo>
+ <mn>1</mn>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-16'>por otro lado, si la entrada <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>a</mi>
+ <mo stretchy='false'>=</mo>
+ <mn>1</mn>
+</mrow>
+</math>
+,</div>
+
+<div class='standard' id='magicparlabel-17'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mover>
+  <mrow>
+   <mn>1</mn>
+   <mo stretchy='false'>+</mo>
+   <mn>1</mn>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mn>1</mn>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>=</mo>
+ <mn>0</mn>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-18'>por lo que,</div>
+
+<div class='standard' id='magicparlabel-19'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mrow>
+   <mi>a</mi>
+   <mo stretchy='false'>+</mo>
+   <mi>a</mi>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-20'>asemejándose a la puerta NOT. Así, la tabla de verdad coincide:</div>
+
+
+<div class='float-table'><div class='plain_layout' id='magicparlabel-25'><table>
+<tbody>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>a</mi>
+  <mo stretchy='false'>+</mo>
+  <mi>a</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='plain_layout' id='magicparlabel-56'><span class='float-caption-Standard float-caption float-caption-standard'>Cuadro 1:  Tabla de verdad de la puerta NOT</span></div>
+
+
+</div>
+</section>
+<section>
+<h3 class='subsection' id='magicparlabel-62'><span class="subsection_label">1.2</span> Puerta OR</h3>
+<div class='standard' id='magicparlabel-63'>La puerta OR se consigue mediante negación de la puerta NOR. Como hemos visto, basta con negar como se ha hecho en el apartado anterior. Así, la entrada doble será la salida de la NOR:</div>
+
+<div class='standard' id='magicparlabel-64'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>b</mi>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mrow>
+   <mover>
+    <mrow>
+     <mi>a</mi>
+     <mo stretchy='false'>+</mo>
+     <mi>b</mi>
+    </mrow>
+    <mo stretchy='true'>&#x00AF;</mo>
+   </mover>
+   <mo stretchy='false'>+</mo>
+   <mover>
+    <mrow>
+     <mi>a</mi>
+     <mo stretchy='false'>+</mo>
+     <mi>b</mi>
+    </mrow>
+    <mo stretchy='true'>&#x00AF;</mo>
+   </mover>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-65'>La tabla de verdad lo demuestra:</div>
+
+
+<div class='float-table'><div class='plain_layout' id='magicparlabel-70'><table>
+<tbody>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>a</mi>
+  <mo stretchy='false'>+</mo>
+  <mi>b</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='plain_layout' id='magicparlabel-138'><span class='float-caption-Standard float-caption float-caption-standard'>Cuadro 2:  Tabla de verdad de la puerta NOR</span></div>
+
+
+</div>
+
+<div class='standard' id='magicparlabel-144'>Al negarla obtenemos la tabla de verdad de la OR:</div>
+
+
+<div class='float-table'><div class='plain_layout' id='magicparlabel-149'><table>
+<tbody>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>a</mi>
+  <mo stretchy='false'>+</mo>
+  <mi>b</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='plain_layout' id='magicparlabel-180'><span class='float-caption-Standard float-caption float-caption-standard'>Cuadro 3:  Tabla de verdad de la puerta OR</span></div>
+
+
+</div>
+</section>
+<section>
+<h3 class='subsection' id='magicparlabel-186'><span class="subsection_label">1.3</span> Puerta AND</h3>
+<div class='standard' id='magicparlabel-187'>Para realizar la puerta AND, utilizamos las <em>Leyes de Morgan</em>. Sabemos que:</div>
+
+<div class='standard' id='magicparlabel-188'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mover>
+  <mrow>
+   <mi>a</mi>
+   <mo>&#x22C5;</mo>
+   <mi>b</mi>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>b</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-189'>por lo que, negando esto obtenemos la operación deseada:</div>
+
+<div class='standard' id='magicparlabel-190'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>a</mi>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mrow>
+   <mover>
+    <mrow>
+     <mi>a</mi>
+     <mo stretchy='false'>+</mo>
+     <mi>a</mi>
+    </mrow>
+    <mo stretchy='true'>&#x00AF;</mo>
+   </mover>
+   <mo stretchy='false'>+</mo>
+   <mover>
+    <mrow>
+     <mi>b</mi>
+     <mo stretchy='false'>+</mo>
+     <mi>b</mi>
+    </mrow>
+    <mo stretchy='true'>&#x00AF;</mo>
+   </mover>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-191'>generando una puerta and con operaciones NOR, NOT y OR, generadas anteriormente. Así, se siguen los siguientes pasos:</div>
+<ol class='lyxenum enumi'>
+<li class="enumerate_item" id='magicparlabel-192'>Hacer <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>a</mi>
+  <mo stretchy='false'>+</mo>
+  <mi>a</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+ y <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>b</mi>
+  <mo stretchy='false'>+</mo>
+  <mi>b</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+.</li>
+<li class="enumerate_item" id='magicparlabel-193'>Cada resultado será una entrada de la puerta NOR que permitirá obtener el resultado.</li>
+</ol>
+<div class='standard' id='magicparlabel-194'>La tabla de verdad lo demuestra:</div>
+
+
+<div class='float-table'><div class='plain_layout' id='magicparlabel-199'><table>
+<tbody>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>a</mi>
+  <mo stretchy='false'>+</mo>
+  <mi>a</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>b</mi>
+  <mo stretchy='false'>+</mo>
+  <mi>b</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mover>
+  <mrow>
+   <mi>a</mi>
+   <mo stretchy='false'>+</mo>
+   <mi>a</mi>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mrow>
+   <mi>b</mi>
+   <mo stretchy='false'>+</mo>
+   <mi>b</mi>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+</mrow>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mover>
+   <mrow>
+    <mi>a</mi>
+    <mo stretchy='false'>+</mo>
+    <mi>a</mi>
+   </mrow>
+   <mo stretchy='true'>&#x00AF;</mo>
+  </mover>
+  <mo stretchy='false'>+</mo>
+  <mover>
+   <mrow>
+    <mi>b</mi>
+    <mo stretchy='false'>+</mo>
+    <mi>b</mi>
+   </mrow>
+   <mo stretchy='true'>&#x00AF;</mo>
+  </mover>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='plain_layout' id='magicparlabel-330'><span class='float-caption-Standard float-caption float-caption-standard'>Cuadro 4:  Tabla de verdad de la puerta AND</span></div>
+
+
+</div>
+
+<div class='standard' id='magicparlabel-336'>siendo idéntica a la de la puerta AND.</div>
+</section>
+</section>
+<section>
+<h2 class='section' id='magicparlabel-337'><span class="section_label">2</span> Ejercicio 2</h2>
+<div class='standard' id='magicparlabel-338'>Los circuitos son:</div>
+
+
+<div class='float-figure'><div class='plain_layout' id='magicparlabel-343'><img src='e_b66e05313ec5_circuitos.png' alt='image: e_b66e05313ec5_circuitos.png' /></div>
+
+<div class='plain_layout' id='magicparlabel-344'><span class='float-caption-Standard float-caption float-caption-standard'>Figura 1:  Circuitos</span></div>
+
+
+</div>
+<section>
+<h3 class='subsection' id='magicparlabel-350'><span class="subsection_label">2.1</span> Primer circuito</h3>
+<div class='standard' id='magicparlabel-351'>Advertido error en las etiquetas de las salidas de la imagen del circuito, se considera el cableado visto. El primer circuito tiene la función:</div>
+
+<div class='standard' id='magicparlabel-352'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>c</mi>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-353'>La suma lógica de dos términos iguales (i.e. <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>a</mi>
+</mrow>
+</math>
+) no varía el resultado por lo que se puede simplificar la función dejando solo:</div>
+
+<div class='standard' id='magicparlabel-354'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>c</mi>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-355'>Las tablas de verdad lo corroboran:</div>
+<div class='float-table'><div class='plain_layout' id='magicparlabel-359'><table>
+<tbody>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='plain_layout' id='magicparlabel-448'><span class='float-caption-Standard float-caption float-caption-standard'>Cuadro 5:  Tabla de verdad de <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>c</mi>
+</math>
+</span></div>
+
+
+</div>
+
+<div class='standard' id='magicparlabel-454'>como vemos las dos columnas <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+ y <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo>&#x22C5;</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+ son equivalentes.</div>
+</section>
+<section>
+<h3 class='subsection' id='magicparlabel-455'><span class="subsection_label">2.2</span> Segundo circuito</h3>
+<div class='standard' id='magicparlabel-456'>En lo respectivo al segundo circuito, tenemos que:</div>
+
+<div class='standard' id='magicparlabel-457'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>d</mi>
+ <mo stretchy='false'>=</mo>
+ <mrow>
+  <mo>(</mo>
+  <mrow>
+   <mi>a</mi>
+   <mo stretchy='false'>+</mo>
+   <mi>b</mi>
+  </mrow>
+  <mo>)</mo>
+ </mrow>
+ <mrow>
+  <mo>(</mo>
+  <mrow>
+   <mover>
+    <mi>a</mi>
+    <mo stretchy='true'>&#x00AF;</mo>
+   </mover>
+   <mo stretchy='false'>+</mo>
+   <mover>
+    <mi>b</mi>
+    <mo stretchy='true'>&#x00AF;</mo>
+   </mover>
+  </mrow>
+  <mo>)</mo>
+ </mrow>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-458'>De acuerdo con las <em>Leyes de Morgan</em>, tenemos que:</div>
+
+<div class='standard' id='magicparlabel-459'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>b</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>=</mo>
+ <mover>
+  <mrow>
+   <mi>a</mi>
+   <mo>&#x22C5;</mo>
+   <mi>b</mi>
+  </mrow>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-460'>Así, la tabla de verdad es:</div>
+
+
+<div class='float-table'><div class='plain_layout' id='magicparlabel-465'><table>
+<tbody>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>b</mi>
+</mrow>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mover>
+ <mrow>
+  <mi>a</mi>
+  <mo>&#x22C5;</mo>
+  <mi>b</mi>
+ </mrow>
+ <mo stretchy='true'>&#x00AF;</mo>
+</mover>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>d</mi>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='plain_layout' id='magicparlabel-575'><span class='float-caption-Standard float-caption float-caption-standard'>Cuadro 6:  Tabla de verdad de <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>d</mi>
+</math>
+</span></div>
+
+
+</div>
+
+<div class='standard' id='magicparlabel-581'>esta salida corresponde a una puerta XOR, pues solo extrae <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+ cuando las entradas (<math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+ y <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+) son diferentes.</div>
+</section>
+</section>
+<section>
+<h2 class='section' id='magicparlabel-582'><span class="section_label">3</span> Tercer ejercicio</h2>
+<div class='standard' id='magicparlabel-583'>La función es:</div>
+
+<div class='standard' id='magicparlabel-1271'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>y</mi>
+ <mo stretchy='false'>=</mo>
+ <mi>b</mi>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>c</mi>
+ <mi>b</mi>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>b</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>a</mi>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-1276'>simplificamos la función, pues es comprobable que <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>b</mi>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>a</mi>
+ <mo stretchy='false'>=</mo>
+ <mi>a</mi>
+</mrow>
+</math>
+, con la tabla de verdad.</div>
+
+<div class='standard' id='magicparlabel-4022'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>y</mi>
+ <mo stretchy='false'>=</mo>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>c</mi>
+ <mi>b</mi>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>b</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mi>a</mi>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-5021'>también nos podemos dar cuenta de que <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mover>
+  <mi>b</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mi>a</mi>
+ <mo stretchy='false'>=</mo>
+ <mi>a</mi>
+</mrow>
+</math>
+, con la tabla de verdad.</div>
+
+<div class='standard' id='magicparlabel-5034'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>y</mi>
+ <mo stretchy='false'>=</mo>
+ <mi>c</mi>
+ <mi>b</mi>
+ <mover>
+  <mi>a</mi>
+  <mo stretchy='true'>&#x00AF;</mo>
+ </mover>
+ <mo stretchy='false'>+</mo>
+ <mi>a</mi>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-5288'>por último, podemos ver que la función se puede reducir a:</div>
+
+<div class='standard' id='magicparlabel-5297'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>y</mi>
+ <mo stretchy='false'>=</mo>
+ <mi>a</mi>
+ <mo stretchy='false'>+</mo>
+ <mi>b</mi>
+ <mi>c</mi>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-5552'>Así, la salida de la función para <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mrow>
+  <mo>(</mo>
+  <mrow>
+   <mi>a</mi>
+   <mo stretchy='false'>,</mo>
+   <mi>b</mi>
+   <mo stretchy='false'>,</mo>
+   <mi>c</mi>
+  </mrow>
+  <mo>)</mo>
+ </mrow>
+ <mo stretchy='false'>=</mo>
+ <mrow>
+  <mo>(</mo>
+  <mrow>
+   <mn>1</mn>
+   <mo stretchy='false'>,</mo>
+   <mn>0</mn>
+   <mo stretchy='false'>,</mo>
+   <mn>1</mn>
+  </mrow>
+  <mo>)</mo>
+ </mrow>
+</mrow>
+</math>
+ son:</div>
+
+<div class='standard' id='magicparlabel-5565'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>f</mi>
+ <mo stretchy='false'>=</mo>
+ <mn>1</mn>
+ <mo stretchy='false'>+</mo>
+ <mn>1</mn>
+ <mo>&#x22C5;</mo>
+ <mn>0</mn>
+ <mo stretchy='false'>=</mo>
+ <mn>1</mn>
+</mrow>
+</math>
+</div>
+</section>
+<section>
+<h2 class='section' id='magicparlabel-584'><span class="section_label">4</span> Cuarto ejercicio</h2>
+<div class='standard' id='magicparlabel-585'>Para hacer una XOR con tres entradas, juntamos 2 XOR de doble entrada mediante la propiedad asociativa:</div>
+
+<div class='standard' id='magicparlabel-586'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>y</mi>
+ <mo stretchy='false'>=</mo>
+ <mrow>
+  <mo>(</mo>
+  <mrow>
+   <mi>a</mi>
+   <mo>&#x2295;</mo>
+   <mi>b</mi>
+  </mrow>
+  <mo>)</mo>
+ </mrow>
+ <mo>&#x2295;</mo>
+ <mi>c</mi>
+ <mo stretchy='false'>=</mo>
+ <mi>a</mi>
+ <mo>&#x2295;</mo>
+ <mi>b</mi>
+ <mo>&#x2295;</mo>
+ <mi>c</mi>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-587'>La tabla de verdad es:</div>
+
+
+<div class='float-table'><div class='plain_layout' id='magicparlabel-592'><table>
+<tbody>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>c</mi>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 3.000000px double; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow>
+ <mi>a</mi>
+ <mo>&#x2295;</mo>
+ <mi>b</mi>
+ <mo>&#x2295;</mo>
+ <mi>c</mi>
+</mrow>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>0</mn>
+</math>
+</td>
+</tr>
+<tr>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+<td style='text-align: center; vertical-align: top; border-bottom: 1.000000px solid; border-right: 1px solid; border-left: 1px solid; border-top: 1.000000px solid' ><math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class='plain_layout' id='magicparlabel-745'><span class='float-caption-Standard float-caption float-caption-standard'>Cuadro 7:  Tabla de verdad de la XOR de triple entrada</span></div>
+
+
+</div>
+
+<div class='standard' id='magicparlabel-751'>aplicando la generalización de la XOR: la salida es 1 si y solo si hay un número impar de entradas con valor 1. Si hay 1 o 3 entradas con el valor 1, la salida es 1. Por ello, podemos decir que la salida <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>y</mi>
+</math>
+ sería un bit de paridad par de las entradas <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+, <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+ y <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>c</mi>
+</math>
+. El esquema es:</div>
+
+
+<div class='float-figure'><div class='plain_layout' id='magicparlabel-756'><img style='width: ; height: ;' src='e_dc56d490567e_circuitoXOR.png' alt='image: e_dc56d490567e_circuitoXOR.png' /></div>
+
+<div class='plain_layout' id='magicparlabel-757'><span class='float-caption-Standard float-caption float-caption-standard'>Figura 2:  Esquema del circuito</span></div>
+
+
+</div>
+</section>
+<section>
+<h2 class='section' id='magicparlabel-763'><span class="section_label">5</span> Quinto ejercicio</h2>
+<div class='standard' id='magicparlabel-764'>Para comparar los números compararemos los bit entre los números, mediante puertas XNOR, que solo dan 1 cuando las entradas son iguales. Como hay 2 bit, se juntarán las salidas con una puerta AND. La función de igualdad, implicando 1 que los números son iguales será:</div>
+
+<div class='standard' id='magicparlabel-765'>
+<math xmlns='http://www.w3.org/1998/Math/MathML' display='block'>
+<mrow>
+ <mi>c</mi>
+ <mo stretchy='false'>=</mo>
+ <mrow>
+  <mo>(</mo>
+  <mover>
+   <mrow>
+    <msub>
+     <mi>a</mi>
+     <mn>1</mn>
+    </msub>
+    <mo>&#x2295;</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>1</mn>
+    </msub>
+   </mrow>
+   <mo stretchy='true'>&#x00AF;</mo>
+  </mover>
+  <mo>)</mo>
+ </mrow>
+ <mrow>
+  <mo>(</mo>
+  <mover>
+   <mrow>
+    <msub>
+     <mi>a</mi>
+     <mn>2</mn>
+    </msub>
+    <mo>&#x2295;</mo>
+    <msub>
+     <mi>b</mi>
+     <mn>2</mn>
+    </msub>
+   </mrow>
+   <mo stretchy='true'>&#x00AF;</mo>
+  </mover>
+  <mo>)</mo>
+ </mrow>
+</mrow>
+</math>
+</div>
+
+<div class='standard' id='magicparlabel-766'>para los números <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>a</mi>
+</math>
+ y <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mi>b</mi>
+</math>
+ siendo <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>1</mn>
+</math>
+ los primeros dígitos y <math xmlns='http://www.w3.org/1998/Math/MathML'>
+<mn>2</mn>
+</math>
+ los últimos. El circuito será:</div>
+
+
+<div class='float-figure'><div class='plain_layout' id='magicparlabel-771'><img style='width: ; height: ;' src='e_eecd00571f36_circuitoComp.png' alt='image: e_eecd00571f36_circuitoComp.png' /></div>
+
+<div class='plain_layout' id='magicparlabel-772'><span class='float-caption-Standard float-caption float-caption-standard'>Figura 3:  Essquema del circuito</span></div>
+
+
+</div>
+</section>
+</body>
+</html>

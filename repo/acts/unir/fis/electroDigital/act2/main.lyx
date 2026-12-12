@@ -2035,7 +2035,95 @@ Tercer ejercicio
 \end_layout
 
 \begin_layout Standard
-ss
+La función es:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+y=ba+cb\overline{a}+\overline{b}a+a
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+simplificamos la función,
+ pues es comprobable que 
+\begin_inset Formula $ba+a=a$
+\end_inset
+
+,
+ con la tabla de verdad.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+y=a+cb\overline{a}+\overline{b}a
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+también nos podemos dar cuenta de que 
+\begin_inset Formula $a+\overline{b}a=a$
+\end_inset
+
+,
+ con la tabla de verdad.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+y=cb\overline{a}+a
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+por último,
+ podemos ver que la función se puede reducir a:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+y=a+bc
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Así,
+ la salida de la función para 
+\begin_inset Formula $\left(a,b,c\right)=\left(1,0,1\right)$
+\end_inset
+
+ son:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+f=1+1\cdot0=1
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
